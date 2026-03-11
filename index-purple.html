@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacred Blueprint Reading – Vedatarang</title>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1409260700949296');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1409260700949296&ev=PageView&noscript=1"/></noscript>
+
+  <!-- Razorpay SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #6C3FC8;
+      --purple-light: #8B5CF6;
+      --pink: #EC4899;
+      --pink-hot: #FF1F8E;
+      --bg-grad-start: #6C3FC8;
+      --bg-grad-end: #BE185D;
+      --white: #ffffff;
+      --gray-100: #F3F4F6;
+      --gray-300: #D1D5DB;
+      --gray-500: #6B7280;
+      --gray-700: #374151;
+      --text-dark: #1F2937;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background-color: #6C3FC8;
+      background: linear-gradient(135deg, var(--bg-grad-start) 0%, #7C3AED 40%, var(--bg-grad-end) 100%);
+      /* Background: uses the Homepage image as bg, with gradient overlay */
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .page-wrapper {
+      display: flex;
+      gap: 32px;
+      width: 100%;
+      max-width: 1100px;
+      align-items: flex-start;
+    }
+
+    /* ── LEFT FORM PANEL ── */
+    .form-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 36px;
+      flex: 0 0 520px;
+      min-width: 0;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+
+    .form-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 28px;
+    }
+    .divider { border: none; border-top: 1px solid var(--gray-300); margin-bottom: 24px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      min-width: 0;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; min-width: 0; width: 100%; }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .form-group label .required { color: var(--pink); margin-left: 2px; }
+
+    /* ── INPUT FIELDS — styled like reference image ── */
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group input[type="date"],
+    .form-group input[type="time"],
+    .form-group select {
+      height: 46px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 15px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+      appearance: none;
+      line-height: 46px;
+    }
+    /* Restore native date/time picker arrow on webkit */
+    .form-group input[type="date"]::-webkit-calendar-picker-indicator,
+    .form-group input[type="time"]::-webkit-calendar-picker-indicator {
+      opacity: 0.5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .form-group input[type="text"]:focus,
+    .form-group input[type="email"]:focus,
+    .form-group input[type="tel"]:focus,
+    .form-group input[type="date"]:focus,
+    .form-group input[type="time"]:focus,
+    .form-group select:focus {
+      border-color: var(--pink-hot);
+      box-shadow: 0 0 0 3px rgba(255,31,142,0.12);
+    }
+    .form-group input.error,
+    .form-group select.error {
+      border-color: #EF4444;
+    }
+    /* Active / last-focused highlight like the reference purple/pink border */
+    .form-group input:not(:placeholder-shown):not(:focus),
+    .form-group input[type="date"]:not([value=""]) {
+      border-color: #B8B8C8;
+    }
+
+    .error-msg { font-size: 12px; color: #EF4444; margin-top: 2px; display: none; }
+    .error-msg.show { display: block; }
+
+    /* Birth time row */
+    .birth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
+
+    /* Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--gray-700);
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--purple);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Focus buttons */
+    .focus-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 10px;
+    }
+    .focus-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .focus-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .focus-btn.selected {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* Language select */
+    .lang-select-wrap { position: relative; margin-bottom: 24px; }
+    .lang-select-wrap select {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 15px;
+      color: var(--gray-700);
+      appearance: none;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236B7280' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") no-repeat right 14px center;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .lang-select-wrap select:focus {
+      border-color: var(--pink-hot);
+      box-shadow: 0 0 0 3px rgba(255,31,142,0.12);
+    }
+
+    /* Questions step */
+    .questions-hint {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+    .question-examples {
+      background: var(--gray-100);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .question-examples p { font-size: 12px; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
+    .question-examples ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .question-examples li { font-size: 12px; color: var(--gray-500); padding-left: 12px; position: relative; }
+    .question-examples li::before { content: '"'; position: absolute; left: 0; color: var(--purple); }
+
+    /* Privacy notes */
+    .privacy-box {
+      background: #F5F3FF;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      color: var(--gray-700);
+      line-height: 1.6;
+    }
+    .privacy-box strong { color: var(--purple); }
+
+    /* Buttons */
+    .btn-next, .btn-pay {
+      height: 52px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.18s, transform 0.12s;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 140px;
+      padding: 0 28px;
+    }
+    .btn-next {
+      background: var(--purple);
+      color: #fff;
+    }
+    .btn-pay {
+      background: linear-gradient(90deg, var(--purple) 0%, var(--pink-hot) 100%);
+      color: #fff;
+    }
+    .btn-next:hover, .btn-pay:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-next:disabled, .btn-pay:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    /* Loading state for buttons */
+    .btn-next.loading, .btn-pay.loading {
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none;
+      pointer-events: none;
+    }
+
+    .btn-back {
+      background: none;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--gray-500);
+      font-size: 18px;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-back:hover {
+      background: var(--gray-100);
+      border-color: var(--gray-500);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    /* When there's a back button, push it to the left */
+    .form-footer.has-back {
+      justify-content: space-between;
+    }
+    .form-footer-left { display: flex; align-items: center; }
+
+    /* Step indicator */
+    .step-dots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .step-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      transition: background 0.2s, width 0.2s;
+    }
+    .step-dot.active {
+      background: var(--purple);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Terms text */
+    .terms-text {
+      font-size: 11px;
+      color: var(--gray-500);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .terms-text a { color: var(--purple); text-decoration: none; }
+
+    /* ── RIGHT OFFER PANEL ── */
+    .offer-panel {
+      flex: 1;
+      min-width: 0;
+      color: #fff;
+      padding-top: 10px;
+      /* Use the Frame16 image as decorative bg for the right panel */
+      position: relative;
+    }
+
+    /* decorative right panel image overlay */
+    .offer-panel::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -40px;
+      width: 260px;
+      height: 380px;
+      background-image: url('https://static.wixstatic.com/media/396026_a86c09ccd56343b0aeccb8cb9a9077bd~mv2.png/v1/fill/w_337,h_458,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Frame%2016_edited.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: top right;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .offer-panel > * { position: relative; z-index: 1; }
+
+    .limited-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 6px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 12px;
+    }
+    .limited-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .offer-heading {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .offer-price-line {
+      font-size: 22px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 20px;
+    }
+
+    .offer-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 28px; }
+    .offer-list li {
+      font-size: 14px;
+      color: rgba(255,255,255,0.88);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .offer-list li::before {
+      content: "•";
+      color: var(--pink-hot);
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .bonuses-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #FCD34D;
+      margin-bottom: 16px;
+    }
+    .bonus-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .bonus-list li {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+    }
+    .bonus-list li .bonus-name { color: #fff; }
+    .bonus-list li .bonus-price { color: #FCD34D; }
+
+    .offer-total {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 14px;
+    }
+    .offer-total strong { color: #fff; }
+
+    /* Success screen */
+    #success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    #success-screen.show { display: block; }
+    .success-icon { font-size: 64px; margin-bottom: 16px; }
+    .success-title { font-size: 24px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .success-sub { font-size: 15px; color: var(--gray-500); line-height: 1.6; }
+
+    /* Spinner */
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .page-wrapper { flex-direction: column; align-items: stretch; }
+      .form-panel { flex: none; width: 100%; }
+      .offer-panel { padding-top: 0; }
+      .offer-panel::before { display: none; }
+    }
+    @media (max-width: 600px) {
+      .form-panel { padding: 28px 20px; }
+      /* Stack DOB + Time on their own rows so they never overflow */
+      .form-row, .birth-row { grid-template-columns: 1fr; }
+      .offer-heading { font-size: 24px; }
+
+    }
+    @media (max-width: 360px) {
+      .form-panel { padding: 20px 14px; }
+      .form-title { font-size: 22px; }
+      .btn-next, .btn-pay { font-size: 14px; height: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ══ LEFT: FORM PANEL ══ -->
+  <div class="form-panel">
+
+    <!-- STEP 1: Order Details -->
+    <div class="form-step active" id="step-1">
+      <div class="step-dots">
+        <div class="step-dot active" id="dot-1"></div>
+        <div class="step-dot" id="dot-2"></div>
+        <div class="step-dot" id="dot-3"></div>
+      </div>
+      <h1 class="form-title">Order Details</h1>
+      <hr class="divider" />
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span class="required">*</span></label>
+          <input type="text" id="firstName" placeholder="FirstName" autocomplete="given-name" />
+          <span class="error-msg" id="err-firstName">Please enter your first name</span>
+        </div>
+        <div class="form-group">
+          <label>Last Name <span class="required">*</span></label>
+          <input type="text" id="lastName" placeholder="Last Name" autocomplete="family-name" />
+          <span class="error-msg" id="err-lastName">Please enter your last name</span>
+        </div>
+      </div>
+
+      <div class="birth-row">
+        <div class="form-group">
+          <label>Date of Birth <span class="required">*</span></label>
+          <input type="date" id="dob" />
+          <span class="error-msg" id="err-dob">Please enter date of birth</span>
+        </div>
+        <div class="form-group">
+          <label>Time of Birth</label>
+          <input type="time" id="tob" placeholder="11:11 AM" />
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--gray-500);margin-bottom:10px;line-height:1.5;">If you're unsure of the time, tick the box. We'll tailor windows using Moon/Nakshatra and BaZi elements.</p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="noTimeCheck" />
+        <label for="noTimeCheck">I don't know my exact birth time</label>
+      </div>
+
+      <div class="form-group">
+        <label>Place of Birth <span class="required">*</span></label>
+        <input type="text" id="pob" placeholder="Your City" autocomplete="address-level2" />
+        <span class="error-msg" id="err-pob">Please enter place of birth</span>
+      </div>
+
+      <div class="form-group">
+        <label>Email <span class="required">*</span></label>
+        <input type="email" id="email" placeholder="you@email.com" autocomplete="email" />
+        <span class="error-msg" id="err-email">Please enter a valid email</span>
+      </div>
+
+      <div class="form-group">
+        <label>Phone <span class="required">*</span></label>
+        <input type="tel" id="phone" placeholder="9868XXXXXX" autocomplete="tel" />
+        <span class="error-msg" id="err-phone">Please enter a valid phone number</span>
+      </div>
+
+      <div class="form-footer">
+        <button class="btn-next" id="btn-next-1" onclick="goToStep2()" style="width:100%;">
+          <span id="btn-next-1-text">NEXT</span>
+        </button>
+      </div>
+      <p class="terms-text">By proceeding you agree to our <a href="#">Terms</a>, <a href="#">Privacy</a> &amp; <a href="#">Refund Policy</a></p>
+    </div>
+
+    <!-- STEP 2: Your Questions (was step 3) -->
+    <div class="form-step" id="step-2">
+      <div class="step-dots">
+        <div class="step-dot" id="dot-1b"></div>
+        <div class="step-dot active" id="dot-2b"></div>
+        <div class="step-dot" id="dot-3b"></div>
+      </div>
+      <h1 class="form-title">Your Questions</h1>
+      <p class="questions-hint">The more precise the question, the clearer the timing.</p>
+      <hr class="divider" />
+
+      <div class="question-examples">
+        <p>Examples:</p>
+        <ul>
+          <li>When is my best window for a promotion or career switch?</li>
+          <li>Is this person my life partner? What cautions/remedies?</li>
+          <li>What year(s) look strongest for wealth or investments?</li>
+          <li>Foreign study/PR timing? Property/Legal decision window?</li>
+        </ul>
+      </div>
+
+      <div class="form-group">
+        <label>Question 1 <span class="required">*</span></label>
+        <input type="text" id="q1" placeholder="Your most important question..." />
+        <span class="error-msg" id="err-q1">Please enter at least your first question</span>
+      </div>
+      <div class="form-group">
+        <label>Question 2 <span class="required">*</span></label>
+        <input type="text" id="q2" placeholder="Second question..." />
+        <span class="error-msg" id="err-q2">Please enter your second question</span>
+      </div>
+      <div class="form-group">
+        <label>Question 3 <span class="required">*</span></label>
+        <input type="text" id="q3" placeholder="Third question..." />
+        <span class="error-msg" id="err-q3">Please enter your third question</span>
+      </div>
+      <div class="form-group">
+        <label>Question 4</label>
+        <input type="text" id="q4" placeholder="Optional fourth question..." />
+      </div>
+      <div class="form-group">
+        <label>Question 5</label>
+        <input type="text" id="q5" placeholder="Optional fifth question..." />
+      </div>
+
+      <div class="form-footer has-back">
+        <button class="btn-back" onclick="goToStep(1)" title="Back">&#8592;</button>
+        <button class="btn-next" id="btn-next-2" onclick="goToStep3()">
+          <span id="btn-next-2-text">NEXT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Preferences (was step 2) — PAY NOW here -->
+    <div class="form-step" id="step-3">
+      <div class="step-dots">
+        <div class="step-dot" id="dot-1c"></div>
+        <div class="step-dot" id="dot-2c"></div>
+        <div class="step-dot active" id="dot-3c"></div>
+      </div>
+      <h1 class="form-title">Preferences</h1>
+      <hr class="divider" />
+
+      <div class="privacy-box">
+        <strong>Privacy &amp; Ethics Notes:</strong><br/><br/>
+        <strong>Private &amp; Confidential.</strong> Your report is seen only by Swamiji; deleted on request after delivery.<br/><br/>
+        <strong>Ethical note:</strong> Astrology offers timing &amp; perspective, not medical/legal/financial guarantees.
+      </div>
+
+      <div class="form-group" style="margin-bottom:24px;">
+        <label>Language</label>
+        <div class="lang-select-wrap" style="margin-bottom:0;">
+          <select id="language">
+            <option value="">Select Language</option>
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="hinglish">Hinglish (Hindi + English)</option>
+          </select>
+        </div>
+        <span class="error-msg" id="err-language">Please select a language</span>
+      </div>
+
+      <div class="focus-label">Focus Area Priority (choose up to 3):</div>
+      <div class="focus-grid" id="focusGrid">
+        <button class="focus-btn" data-val="Career" onclick="toggleFocus(this)">Career</button>
+        <button class="focus-btn" data-val="Wealth" onclick="toggleFocus(this)">Wealth</button>
+        <button class="focus-btn" data-val="Marriage" onclick="toggleFocus(this)">Marriage</button>
+        <button class="focus-btn" data-val="Health" onclick="toggleFocus(this)">Health</button>
+        <button class="focus-btn" data-val="Foreign" onclick="toggleFocus(this)">Foreign</button>
+        <button class="focus-btn" data-val="Property" onclick="toggleFocus(this)">Property</button>
+        <button class="focus-btn" data-val="Legal" onclick="toggleFocus(this)">Legal</button>
+        <button class="focus-btn" data-val="Exams" onclick="toggleFocus(this)">Exams</button>
+      </div>
+      <span class="error-msg" id="err-focus" style="display:none;margin-bottom:12px;">Please select at least 1 focus area</span>
+
+      <div class="form-footer has-back">
+        <button class="btn-back" onclick="goToStep(2)" title="Back">&#8592;</button>
+        <button class="btn-pay" id="btn-pay" onclick="initiatePayment()">
+          <span id="pay-btn-text">PAY NOW</span>
+        </button>
+      </div>
+      <p class="terms-text">By proceeding you agree to our <a href="#">Terms</a>, <a href="#">Privacy</a> &amp; <a href="#">Refund Policy</a></p>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success-screen">
+      <div class="success-icon">🙏</div>
+      <div class="success-title">Payment Successful!</div>
+      <p class="success-sub">
+        Your Sacred Blueprint Reading has been booked.<br/>
+        Swamiji will email your report within <strong>24–48 hours</strong>.<br/><br/>
+        <em>Check your inbox at <strong id="success-email"></strong></em>
+      </p>
+    </div>
+
+  </div><!-- /form-panel -->
+
+  <!-- ══ RIGHT: OFFER PANEL ══ -->
+  <div class="offer-panel">
+    <div class="limited-badge">L I M I T E D</div>
+    <p class="limited-desc">Only 30 readings accepted per day to maintain sacred quality and one-to-one energy.</p>
+
+    <h2 class="offer-heading">Whats Included</h2>
+    <div class="offer-price-line">Sacred Blueprint Reading – ₹1001</div>
+
+    <ul class="offer-list">
+      <li>10Year Karmic Blueprint + Next 12 Months MonthPlan</li>
+      <li>Up to 5 personal questions answered</li>
+      <li>Email delivery in 24–48 hours</li>
+      <li>Handcrafted after ritual (not automated)</li>
+    </ul>
+
+    <div class="bonuses-heading">Today's Free Bonuses <span style="font-size:16px;color:rgba(255,255,255,0.7)">(₹7,992 value)</span></div>
+    <ol class="bonus-list">
+      <li><span class="bonus-name">Vimshottari DashaBhukti Calendar (10 yrs)</span> — <span class="bonus-price">₹1,199</span></li>
+      <li><span class="bonus-name">Transit Trigger Watchlist (36 months)</span> — <span class="bonus-price">₹999</span></li>
+      <li><span class="bonus-name">SadeSati/Shani Tracker</span> — <span class="bonus-price">₹799</span></li>
+      <li><span class="bonus-name">BaZi Luck Pillars Snapshot (20yr)</span> — <span class="bonus-price">₹1,499</span></li>
+      <li><span class="bonus-name">3 Personal Muhurat Shortlists (120 days)</span> — <span class="bonus-price">₹1,299</span></li>
+      <li><span class="bonus-name">Wealth Significators &amp; Dhan Yoga Flags</span> — <span class="bonus-price">₹899</span></li>
+      <li><span class="bonus-name">30-60-90 Day Remedy Plan</span> — <span class="bonus-price">₹799</span></li>
+      <li><span class="bonus-name">Health/Vitality Lunar Care Sheet</span> — <span class="bonus-price">₹499</span></li>
+    </ol>
+
+    <p class="offer-total">You pay <strong>₹1001</strong> • You receive <strong>₹7,992 of bonuses</strong> — Included Free</p>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — Full Featured
+══════════════════════════════════════════ -->
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// CONFIGURATION
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const CONFIG = {
+  RAZORPAY_KEY: "rzp_live_SPq3JUKW4BwJpU",
+  WORKER_URL: "https://vedatarang.jeetendra-b.workers.dev",
+  AMOUNT: 1001,
+  CURRENCY: "INR",
+  ATTRIBUTE: "Vedatarang - Sacred Blueprint Reading",
+  BUSINESS_NAME: "Vedatarang",
+  PRODUCT: {
+    id: "sacred_blueprint_reading",
+    name: "Sacred Blueprint Reading",
+    quantity: 1,
+    price: 1001,
+  },
+};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// UTM PRESERVATION — runs immediately on page load
+// Saves UTM to localStorage on arrival; restores to URL on revisit
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+(function preserveUTM() {
+  const params = new URLSearchParams(window.location.search);
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem("utmData")) || {}; } catch(e) {}
+
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"];
+  const hasInUrl = UTM_KEYS.some(k => params.has(k));
+
+  if (hasInUrl) {
+    // Fresh UTM in URL — merge with stored (URL takes priority) and save
+    const fresh = {};
+    UTM_KEYS.forEach(k => { fresh[k] = params.get(k) || stored[k] || ""; });
+    // Also capture _fbp cookie
+    const fbpCookie = document.cookie.split(";").find(c => c.trim().startsWith("_fbp="));
+    fresh.fbp = fresh.fbp || (fbpCookie ? fbpCookie.split("=")[1] : "");
+    localStorage.setItem("utmData", JSON.stringify(fresh));
+    sessionStorage.setItem("utmData", JSON.stringify(fresh));
+  } else if (Object.keys(stored).length > 0) {
+    // No UTM in URL but we have saved data — restore to URL silently
+    const restored = new URLSearchParams();
+    UTM_KEYS.forEach(k => { if (stored[k]) restored.append(k, stored[k]); });
+    const qs = restored.toString();
+    if (qs) {
+      window.history.replaceState({}, "", window.location.pathname + "?" + qs);
+    }
+  }
+})();
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// captureUTM — reads from the preserved localStorage blob + live URL
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function captureUTM() {
+  // After preserveUTM() runs, the URL always has params if they were ever seen
+  const params = new URLSearchParams(window.location.search);
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem("utmData")) || {}; } catch(e) {}
+
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"];
+  const utmData = {};
+  UTM_KEYS.forEach(k => {
+    utmData[k] = params.get(k) || stored[k] || "";
+  });
+
+  // fbp: cookie > stored
+  const fbpCookie = document.cookie.split(";").find(c => c.trim().startsWith("_fbp="));
+  utmData.fbp = (fbpCookie ? fbpCookie.split("=")[1] : "") || stored.fbp || "";
+
+  return utmData;
+}
+
+// Build thank-you URL with UTM params appended
+function buildThankYouUrl(baseUrl) {
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem("utmData")) || {}; } catch(e) {}
+  const p = new URLSearchParams();
+  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","fbclid","gclid"].forEach(k => {
+    if (stored[k]) p.set(k, stored[k]);
+  });
+  const qs = p.toString();
+  return qs ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + qs : baseUrl;
+}
+
+let utmData = captureUTM();
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// SHA-256 HASHING (for Meta CAPI)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+async function sha256(str) {
+  if (!str) return null;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str.trim().toLowerCase()));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function getHashedUserData(email, phone) {
+  const [hashedEmail, hashedPhone] = await Promise.all([
+    sha256(email),
+    sha256(phone?.replace(/\D/g, "")),
+  ]);
+  return { em: hashedEmail, ph: hashedPhone };
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// META PIXEL CLIENT-SIDE EVENTS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function trackFBEvent(eventName, params = {}) {
+  try {
+    if (typeof fbq !== "undefined") {
+      fbq("track", eventName, params);
+    }
+  } catch (e) {
+    console.warn("fbq error:", e);
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// FORM STATE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let selectedFocus = [];
+
+function toggleFocus(btn) {
+  const val = btn.dataset.val;
+  if (btn.classList.contains("selected")) {
+    btn.classList.remove("selected");
+    selectedFocus = selectedFocus.filter(f => f !== val);
+  } else {
+    if (selectedFocus.length >= 3) {
+      alert("You can select up to 3 focus areas.");
+      return;
+    }
+    btn.classList.add("selected");
+    selectedFocus.push(val);
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// VALIDATION HELPERS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function showErr(id, show) {
+  const el = document.getElementById("err-" + id);
+  const input = document.getElementById(id);
+  if (el) el.classList.toggle("show", show);
+  if (input) input.classList.toggle("error", show);
+}
+
+function validateStep1() {
+  let ok = true;
+  const fn = document.getElementById("firstName").value.trim();
+  const ln = document.getElementById("lastName").value.trim();
+  const dob = document.getElementById("dob").value;
+  const pob = document.getElementById("pob").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!fn) { showErr("firstName", true); ok = false; } else showErr("firstName", false);
+  if (!ln) { showErr("lastName", true); ok = false; } else showErr("lastName", false);
+  if (!dob) { showErr("dob", true); ok = false; } else showErr("dob", false);
+  if (!pob) { showErr("pob", true); ok = false; } else showErr("pob", false);
+  if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)) { showErr("email", true); ok = false; } else showErr("email", false);
+  if (!phone || phone.replace(/\D/g,"").length < 6) { showErr("phone", true); ok = false; } else showErr("phone", false);
+
+  return ok;
+}
+
+// Step 2 is now "Your Questions"
+function validateStep2() {
+  let ok = true;
+  const q1 = document.getElementById("q1").value.trim();
+  const q2 = document.getElementById("q2").value.trim();
+  const q3 = document.getElementById("q3").value.trim();
+  if (!q1) { showErr("q1", true); ok = false; } else showErr("q1", false);
+  if (!q2) { showErr("q2", true); ok = false; } else showErr("q2", false);
+  if (!q3) { showErr("q3", true); ok = false; } else showErr("q3", false);
+  return ok;
+}
+
+// Step 3 is now "Preferences"
+function validateStep3() {
+  let ok = true;
+  const lang = document.getElementById("language").value;
+  if (!lang) { showErr("language", true); ok = false; } else showErr("language", false);
+  if (selectedFocus.length === 0) {
+    document.getElementById("err-focus").style.display = "block";
+    ok = false;
+  } else {
+    document.getElementById("err-focus").style.display = "none";
+  }
+  return ok;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// STEP NAVIGATION
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function goToStep(n) {
+  document.querySelectorAll(".form-step").forEach(s => s.classList.remove("active"));
+  document.getElementById("step-" + n).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function goToStep2() {
+  if (!validateStep1()) return;
+
+  // Loading state on Step 1 NEXT button
+  const btn1 = document.getElementById("btn-next-1");
+  const btn1Inner = document.getElementById("btn-next-1-text");
+  btn1.disabled = true;
+  btn1.classList.add("loading");
+  btn1Inner.innerHTML = '<span class="spinner"></span>Please wait...';
+
+  // Fire FB Lead event on step 1 complete
+  trackFBEvent("Lead", { content_name: CONFIG.ATTRIBUTE });
+
+  // Send pending order to backend (non-blocking — don't hold up the user)
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const hashedUserData = await getHashedUserData(email, phone);
+  const eventId = "pending_" + Date.now();
+
+  try {
+    await fetch(CONFIG.WORKER_URL + "/create-pending-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event_id: eventId,
+        userDetails: { name: document.getElementById("firstName").value.trim() + " " + document.getElementById("lastName").value.trim(), email, phone },
+        hashedUserData,
+        utmData,
+        attribute: CONFIG.ATTRIBUTE,
+      }),
+    });
+  } catch (e) {
+    console.warn("Pending order failed (non-blocking):", e);
+  } finally {
+    // Restore button regardless
+    btn1.disabled = false;
+    btn1.classList.remove("loading");
+    btn1Inner.innerHTML = 'NEXT';
+  }
+
+  goToStep(2);
+}
+
+// Step 2 validation (Questions) → go to step 3 (Preferences)
+function goToStep3() {
+  if (!validateStep2()) return;
+
+  // Loading state on Step 2 NEXT button
+  const btn2 = document.getElementById("btn-next-2");
+  const btn2Inner = document.getElementById("btn-next-2-text");
+  btn2.disabled = true;
+  btn2.classList.add("loading");
+  btn2Inner.innerHTML = '<span class="spinner"></span>Please wait...';
+
+  // Fire AddToCart on step 2 complete
+  trackFBEvent("AddToCart", {
+    content_ids: [CONFIG.PRODUCT.id],
+    content_type: "product",
+    value: CONFIG.AMOUNT,
+    currency: CONFIG.CURRENCY,
+  });
+
+  // Short tick to let the loading state render before switching panels
+  setTimeout(() => {
+    btn2.disabled = false;
+    btn2.classList.remove("loading");
+    btn2Inner.innerHTML = 'NEXT';
+    goToStep(3);
+  }, 300);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// PAYMENT INITIATION
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+async function initiatePayment() {
+  if (!validateStep3()) return;
+
+  const btn = document.getElementById("btn-pay");
+  const btnText = document.getElementById("pay-btn-text");
+  btn.disabled = true;
+  btnText.innerHTML = '<span class="spinner"></span>Processing...';
+
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const dob = document.getElementById("dob").value;
+  const tob = document.getElementById("tob").value;
+  const noTime = document.getElementById("noTimeCheck").checked;
+  const pob = document.getElementById("pob").value.trim();
+  const language = document.getElementById("language").value;
+  const q1 = document.getElementById("q1").value.trim();
+  const q2 = document.getElementById("q2").value.trim();
+  const q3 = document.getElementById("q3").value.trim();
+  const q4 = document.getElementById("q4").value.trim();
+  const q5 = document.getElementById("q5").value.trim();
+
+  const hashedUserData = await getHashedUserData(email, phone);
+
+  const contents = [{ id: CONFIG.PRODUCT.id, quantity: 1, price: CONFIG.AMOUNT }];
+
+  const userDetails = {
+    name: firstName + " " + lastName,
+    firstName, lastName, email,
+    phone: phone.replace(/\D/g, ""),
+    dob, tob: noTime ? "Unknown" : tob,
+    birthTimeUnknown: noTime,
+    pob, language,
+    focusAreas: selectedFocus,
+    questions: { q1, q2, q3, q4, q5 },
+  };
+
+  // Fire InitiateCheckout pixel event
+  trackFBEvent("InitiateCheckout", {
+    content_ids: [CONFIG.PRODUCT.id],
+    value: CONFIG.AMOUNT,
+    currency: CONFIG.CURRENCY,
+    num_items: 1,
+  });
+
+  try {
+    // Create Razorpay order via Worker
+    const orderRes = await fetch(CONFIG.WORKER_URL + "/create-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents,
+        num_items: 1,
+        hashedUserData,
+        utmData,
+        userDetails,
+        value: CONFIG.AMOUNT,
+        addExtraAmount: false,
+      }),
+    });
+
+    if (!orderRes.ok) throw new Error("Order creation failed");
+    const orderData = await orderRes.json();
+
+    // Launch Razorpay modal
+    const rzpOptions = {
+      key: CONFIG.RAZORPAY_KEY,
+      amount: orderData.amount,
+      currency: CONFIG.CURRENCY,
+      order_id: orderData.id,
+      name: CONFIG.BUSINESS_NAME,
+      description: CONFIG.PRODUCT.name,
+      image: "https://vedatarang.com/favicon.ico",
+      prefill: {
+        name: userDetails.name,
+        email: userDetails.email,
+        contact: userDetails.phone,
+      },
+      notes: {},  // Notes already stored server-side in the order; do not re-pass here (Razorpay SDK enforces max 15)
+      theme: { color: "#6C3FC8" },
+      handler: async function(response) {
+        await handlePaymentSuccess(response, orderData, userDetails, hashedUserData, contents);
+      },
+      modal: {
+        ondismiss: function() {
+          btn.disabled = false;
+          btnText.innerHTML = "PAY NOW";
+        },
+      },
+    };
+
+    const rzp = new Razorpay(rzpOptions);
+    rzp.on("payment.failed", function(resp) {
+      console.error("Payment failed:", resp.error);
+      btn.disabled = false;
+      btnText.innerHTML = "PAY NOW";
+      alert("Payment failed: " + (resp.error.description || "Please try again."));
+    });
+    rzp.open();
+
+  } catch (err) {
+    console.error("Payment initiation error:", err);
+    btn.disabled = false;
+    btnText.innerHTML = "PAY NOW";
+    alert("Something went wrong. Please try again or contact support.");
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// PAYMENT SUCCESS HANDLER
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+async function handlePaymentSuccess(rzpResponse, orderData, userDetails, hashedUserData, contents) {
+  try {
+    const verifyRes = await fetch(CONFIG.WORKER_URL + "/verify-payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        razorpay_order_id: rzpResponse.razorpay_order_id,
+        razorpay_payment_id: rzpResponse.razorpay_payment_id,
+        razorpay_signature: rzpResponse.razorpay_signature,
+        contents,
+        num_items: 1,
+        hashedUserData,
+        utmData,
+        userDetails,
+        value: CONFIG.AMOUNT,
+      }),
+    });
+
+    const verifyData = await verifyRes.json();
+
+    if (verifyData.status === "success") {
+      // Fire FB Purchase event (client-side; server-side sent via CAPI in worker)
+      trackFBEvent("Purchase", {
+        content_ids: [CONFIG.PRODUCT.id],
+        value: CONFIG.AMOUNT,
+        currency: CONFIG.CURRENCY,
+        num_items: 1,
+      });
+
+      // Redirect to thank-you page with UTM params preserved
+      const thankYouUrl = buildThankYouUrl("https://vedatarang.com/thankyou/");
+      window.location.href = thankYouUrl;
+
+    } else {
+      alert("Payment verification failed. Please contact support with your payment ID: " + rzpResponse.razorpay_payment_id);
+    }
+  } catch (err) {
+    console.error("Verify error:", err);
+    // Even on verify error, redirect if payment went through (Razorpay confirmed payment)
+    trackFBEvent("Purchase", { value: CONFIG.AMOUNT, currency: CONFIG.CURRENCY });
+    const thankYouUrl = buildThankYouUrl("https://vedatarang.com/thankyou/");
+    window.location.href = thankYouUrl;
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// DISABLE TIME FIELD IF UNKNOWN
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("noTimeCheck").addEventListener("change", function() {
+  const tobField = document.getElementById("tob");
+  tobField.disabled = this.checked;
+  tobField.value = "";
+  tobField.style.opacity = this.checked ? "0.4" : "1";
+});
+
+// Run UTM capture on load
+utmData = captureUTM();
+</script>
+
+</body>
+</html>
